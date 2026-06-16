@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "UniFi OS App Switcher",
+  "version": "1.0.0",
+  "description": "Adds persistent app-switch tabs (Network/Protect) to the local UniFi OS console.",
+  "host_permissions": [
+    "https://192.168.1.1/*",
+	"https://192.168.8.1/*",
+    "https://unifi/*",
+    "https://unifi.local/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://192.168.1.1/*",
+		"https://192.168.8.1/*",
+        "https://unifi/*",
+        "https://unifi.local/*"
+      ],
+      "js": ["logos.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
